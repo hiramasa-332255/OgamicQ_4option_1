@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有機化学 一問一答（50問）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            padding: 1rem;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        .score-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 12px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .score-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .score-item {
+            text-align: center;
+        }
+        
+        .score-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .score-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1976d2;
+        }
+        
+        .percentage-bar {
+            width: 100px;
+            height: 24px;
+            background-color: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .percentage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-number {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .progress-bar-container {
+            flex: 1;
+            height: 6px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin-left: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: #1976d2;
+            transition: width 0.3s ease;
+        }
+        
+        .question-title {
+            font-size: 13px;
+            color: #999;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .question-text {
+            font-size: 17px;
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .option-button {
+            padding: 16px;
+            text-align: left;
+            font-size: 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #333;
+        }
+        
+        .option-button:hover:not(:disabled) {
+            background-color: #f9f9f9;
+            border-color: #999;
+        }
+        
+        .option-button:disabled {
+            cursor: default;
+        }
+        
+        .option-button.selected-correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option-button.selected-incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .option-button.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .explanation-section {
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            background-color: #f0f7ff;
+            border-left: 4px solid #1976d2;
+            border-radius: 6px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1565c0;
+            margin-bottom: 0.8rem;
+            margin-top: 0;
+        }
+
+        .explanation-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        .next-button {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+        
+        .next-button:hover {
+            background-color: #1565c0;
+        }
+        
+        .result-section {
+            text-align: center;
+        }
+        
+        .result-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 1.5rem;
+        }
+        
+        .result-score {
+            font-size: 56px;
+            font-weight: bold;
+            color: #1976d2;
+            margin: 1rem 0;
+        }
+        
+        .result-percentage {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .result-feedback {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .result-stats {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .stats-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid;
+            text-align: center;
+        }
+
+        .stat-box.correct {
+            border-left-color: #4caf50;
+        }
+
+        .stat-box.incorrect {
+            border-left-color: #f44336;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .stat-box.correct .stat-number {
+            color: #4caf50;
+        }
+
+        .stat-box.incorrect .stat-number {
+            color: #f44336;
+        }
+
+        .stat-percentage {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .question-review {
+            margin-top: 1.5rem;
+        }
+
+        .review-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 1rem;
+        }
+
+        .review-item {
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid;
+            font-size: 14px;
+        }
+
+        .review-item.correct {
+            border-left-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        .review-item.incorrect {
+            border-left-color: #f44336;
+            color: #c62828;
+        }
+
+        .review-number {
+            font-weight: 600;
+        }
+        
+        .reset-button {
+            padding: 12px 32px;
+            font-size: 16px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+        
+        .reset-button:hover {
+            background-color: #1565c0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- クイズセクション -->
+        <div id="quizSection">
+            <div class="score-display">
+                <div class="score-info">
+                    <div class="score-item">
+                        <div class="score-label">正解</div>
+                        <div class="score-value"><span id="currentScore">0</span>/<span id="totalQuestions2">50</span></div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">正答率</div>
+                        <div class="score-value" id="currentPercentage">0%</div>
+                    </div>
+                </div>
+                <div class="percentage-bar">
+                    <div class="percentage-fill" id="percentageFill" style="width: 0%">
+                        <span id="fillPercentage">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-number"><span id="currentNum">1</span> / <span id="totalNum">50</span></span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar" style="width: 2%"></div>
+                    </div>
+                </div>
+                
+                <div class="question-title" id="questionTitle"></div>
+                <div class="question-text" id="questionText"></div>
+            </div>
+
+            <div class="options-container" id="optionsContainer"></div>
+
+            <div id="explanationSection" class="explanation-section hidden">
+                <div class="explanation-content">
+                    <h3 class="explanation-title">📚 解説</h3>
+                    <p class="explanation-text" id="explanationText"></p>
+                </div>
+            </div>
+
+            <button class="next-button hidden" id="nextButton">次へ</button>
+        </div>
+
+        <!-- 結果セクション -->
+        <div id="resultSection" class="result-section hidden">
+            <h2 class="result-title">テスト完了！</h2>
+            <div class="result-score"><span id="finalScore">0</span>/<span id="totalQuestions">50</span></div>
+            <div class="result-percentage">正答率: <span id="percentageResult">0</span>%</div>
+            <div class="result-feedback" id="feedbackText"></div>
+
+            <div class="result-stats">
+                <h3 class="stats-title">📊 詳細統計</h3>
+                <div class="stats-grid">
+                    <div class="stat-box correct">
+                        <div class="stat-label">正解</div>
+                        <div class="stat-number" id="correctCount">0</div>
+                        <div class="stat-percentage" id="correctPercentage">0%</div>
+                    </div>
+                    <div class="stat-box incorrect">
+                        <div class="stat-label">不正解</div>
+                        <div class="stat-number" id="incorrectCount">0</div>
+                        <div class="stat-percentage" id="incorrectPercentage">0%</div>
+                    </div>
+                </div>
+
+                <div class="question-review">
+                    <div class="review-title">✓ 正解した問題</div>
+                    <div id="correctReview"></div>
+                </div>
+
+                <div class="question-review">
+                    <div class="review-title">✗ 間違えた問題</div>
+                    <div id="incorrectReview"></div>
+                </div>
+            </div>
+
+            <button class="reset-button" id="resetButton">もう一度挑戦する</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {id:1,title:"Jones酸化",question:"Jones酸化において、アルコールをカルボン酸やケトンへ酸化するために用いられる標準的な試薬の組み合わせはどれか？",options:[{label:"A",text:"KMnO4,NaOH"},{label:"B",text:"CrO3,H2SO4"},{label:"C",text:"OsO4,NaIO4"},{label:"D",text:"LiAlH4,THF"}],correct:"B",explanation:"Jones酸化はCrO3と硫酸を用いた強力な酸化反応です。第一級アルコールはカルボン酸に、第二級アルコールはケトンに酸化されます。室温で迅速に進行することが特徴です。"},
+            {id:2,title:"Beckmann転位",question:"Beckmann転位（Beckmann Rearrangement）において、オキシムを酸で処理した際に得られる主な生成物はどれか？",options:[{label:"A",text:"エステル"},{label:"B",text:"アミン"},{label:"C",text:"アミド"},{label:"D",text:"ニトリル"}],correct:"C",explanation:"Beckmann転位では、オキシムが酸（塩酸やPPA）で処理されるとニトリルイオンが脱離し、隣接する基が転位してアミドが生成されます。これは合成化学で重要なアミドの製造法です。"},
+            {id:3,title:"Birch還元",question:"Birch還元において、芳香環を部分還元して非共役ジエンを得るために一般的に用いられる試薬はどれか？",options:[{label:"A",text:"H2,Pd/C"},{label:"B",text:"NaBH4,EtOH"},{label:"C",text:"Na,液体NH3"},{label:"D",text:"Zn(Hg),HCl"}],correct:"C",explanation:"Birch還元は、ナトリウムと液体アンモニアを用いた選択的な芳香環還元法です。アルコキシ基は電子供与性なので1,4-位が還元され、非共役ジエンが得られます。"},
+            {id:4,title:"Cannizzaro反応",question:"Cannizzaro反応が進行するために、反応物であるアルデヒドが満たしているべき条件はどれか？",options:[{label:"A",text:"α位に水素原子を持っていること"},{label:"B",text:"α位に水素原子を持っていないこと"},{label:"C",text:"芳香族環に直接結合していること"},{label:"D",text:"フェノール性水酸基を持っていること"}],correct:"B",explanation:"Cannizzaro反応は、α位に水素を持たないアルデヒド（ホルムアルデヒドやベンズアルデヒド）が強塩基で自己酸化還元される反応です。アルコールとカルボン酸塩が生成されます。"},
+            {id:5,title:"Hofmann転位",question:"Hofmann転位において、1級アミドからアミンが生成される際、原料と比較して炭素数はどのように変化するか？",options:[{label:"A",text:"1つ増える"},{label:"B",text:"変わらない"},{label:"C",text:"1つ減る"},{label:"D",text:"2つ減る"}],correct:"C",explanation:"Hofmann転位では、1級アミド（RCONH2）が次亜ハロゲン酸塩で処理される際、カルボニル炭素が脱離します。RCONH2 → RNH2となり、炭素数が1つ減ります。"},
+            {id:6,title:"Swern酸化",question:"Swern酸化において、DMSO（ジメチルスルホキシド）を活性化するために併用される試薬はどれか？",options:[{label:"A",text:"(COCl)2（オキサリルクロリド）"},{label:"B",text:"PCl5"},{label:"C",text:"SOCl2"},{label:"D",text:"CH3I"}],correct:"A",explanation:"Swern酸化は、(COCl)2でDMSOを活性化してスルホニウムイオンを生成し、アルコールを酸化するケトンやアルデヒドに変換します。低温で進行し、選択性が高いのが特徴です。"},
+            {id:7,title:"Wolff-Kishner還元",question:"Wolff-Kishner還元において、カルボニル基がメチレン基へと還元される過程で、中間体として生成するものはどれか？",options:[{label:"A",text:"オキシム"},{label:"B",text:"ヒドラゾン"},{label:"C",text:"イミン"},{label:"D",text:"エナミン"}],correct:"B",explanation:"Wolff-Kishner還元では、カルボニル化合物がヒドラジンと反応してヒドラゾンを形成し、加熱によってN2が脱離してメチレンが生成されます。温和な条件での還元法として重要です。"},
+            {id:8,title:"Pinacol転位",question:"Pinacol転位の原料となる「ビシナルジオール（vic-ジオール）」とはどのような構造か？",options:[{label:"A",text:"同じ炭素原子に2つのOH基が結合している"},{label:"B",text:"隣り合った炭素原子に1つずつOH基が結合している"},{label:"C",text:"炭素鎖の両端にOH基が結合している"},{label:"D",text:"環状構造の中にOH基が2つ含まれている"}],correct:"B",explanation:"ビシナルジオール（vic-ジオール）は、隣接した炭素原子（vicinal）に各1つのOH基が結合した構造です。酸触媒下でピナコール転位により、カルボニル化合物に異性化されます。"},
+            {id:9,title:"Strecker合成",question:"Strecker合成において、アルデヒド、シアン化ナトリウム（NaCN）、塩化アンモニウム（NH4Cl）から最終的に得られる化合物はどれか？",options:[{label:"A",text:"脂肪酸"},{label:"B",text:"アミノ酸"},{label:"C",text:"核酸"},{label:"D",text:"糖質"}],correct:"B",explanation:"Strecker合成は、アルデヒドにシアン化物とアンモニアを反応させてアミノニトリルを生成し、加水分解によってアミノ酸を得る古典的な合成法です。重要なα-アミノ酸合成法の一つです。"},
+            {id:10,title:"Claisen転位",question:"Claisen転位は、反応機構の分類において以下のどれに該当するか？",options:[{label:"A",text:"親電子置換反応"},{label:"B",text:"ラジカル反応"},{label:"C",text:"[3,3]-シグマトロピー転位"},{label:"D",text:"脱離反応"}],correct:"C",explanation:"Claisen転位は、[3,3]-シグマトロピー転位に分類される熱的ペリ環状反応です。共役鎖上で3つの結合がシフトし、新しいC-C結合が形成される反応です。ウッドワード・ホフマン則に従います。"},
+            {id:21,title:"Cannizzaro反応",question:"α位に水素を持たないアルデヒドに対し、強塩基を作用させてアルコールとカルボン酸を等量得る反応名は？",options:[{label:"A",text:"Aldol反応"},{label:"B",text:"Cannizzaro反応"},{label:"C",text:"Claisen縮合"},{label:"D",text:"Benzoin縮合"}],correct:"B",explanation:"Cannizzaro反応は、α位に水素を持たないアルデヒド（ホルムアルデヒド、ベンズアルデヒドなど）が強塩基で自己酸化還元され、対応するアルコールとカルボン酸塩を等量生成する反応です。"},
+            {id:22,title:"Hofmann転位",question:"第1級アミドにハロゲンと塩基を作用させ、炭素が1つ減少したアミンを得る反応は？",options:[{label:"A",text:"Curtius転位"},{label:"B",text:"Beckmann転位"},{label:"C",text:"Hofmann転位"},{label:"D",text:"Wolff転位"}],correct:"C",explanation:"Hofmann転位は、1級アミド（RCONH2）をハロゲン（Br2やCl2）と塩基で処理し、カルボニル炭素が脱離してアミン（RNH2）を得る転位反応です。炭素数は1つ減ります。"},
+            {id:23,title:"Curtius転位",question:"カルボン酸からアシルアジドを経由し、イソシアネートを経てアミンを得る転位反応は？",options:[{label:"A",text:"Curtius転位"},{label:"B",text:"Schmidt転位"},{label:"C",text:"Lossen転位"},{label:"D",text:"Favorskii転位"}],correct:"A",explanation:"Curtius転位は、カルボン酸をアシルアジド（RCON3）に変換し、加熱するとN2が脱離してイソシアネート（RN=C=O）が中間体として形成され、加水分解によってアミン（RNH2）が得られます。"},
+            {id:24,title:"Fischerインドール合成",question:"アリールヒドラジンとケトン（またはアルデヒド）からインドール環を合成する反応は？",options:[{label:"A",text:"Skraup合成"},{label:"B",text:"Fischerインドール合成"},{label:"C",text:"Pictet-Spengler反応"},{label:"D",text:"Vilsmeier反応"}],correct:"B",explanation:"Fischerインドール合成は、アリールヒドラジンとケトンまたはアルデヒドを酸触媒下で加熱してインドール誘導体を形成する古典的で重要な反応です。"},
+            {id:25,title:"Strecker合成",question:"アルデヒド、アミン、シアン化水素からα-アミノニトリルを経てアミノ酸を得る合成法は？",options:[{label:"A",text:"Gabrier合成"},{label:"B",text:"Bucherer-Bergs反応"},{label:"C",text:"Strecker合成"},{label:"D",text:"Ugi反応"}],correct:"C",explanation:"Strecker合成は、アルデヒド、アミン（またはアンモニア）、シアン化物を反応させてα-アミノニトリルを形成し、加水分解によってアミノ酸を得る古典的なα-アミノ酸合成法です。"},
+            {id:26,title:"Claisen転位",question:"アリルビニルエーテルを加熱することでγ,δ-不飽和カルボニル化合物を与える反応は？",options:[{label:"A",text:"Cope転位"},{label:"B",text:"Claisen転位"},{label:"C",text:"Sommelet-Hauser転位"},{label:"D",text:"Stevens転位"}],correct:"B",explanation:"Claisen転位は、アリルビニルエーテルを加熱（110～200℃）するとγ,δ-不飽和アルデヒドまたはケトンを生成する[3,3]-シグマトロピー転位で、協奏的機構で進行します。"},
+            {id:27,title:"Dieckmann縮合",question:"ジエステルを分子内でClaisen縮合させ、環状β-ケトエステルを得る反応名は？",options:[{label:"A",text:"Dieckmann縮合"},{label:"B",text:"Dickmann縮合（Dieckmann縮合）"},{label:"C",text:"Stobbe縮合"},{label:"D",text:"Darzens縮合"}],correct:"A",explanation:"Dieckmann縮合は、ジエステルが分子内Claisen縮合を起こし、環状β-ケトエステルを形成する反応です。分子内反応により、分子間反応より有利に環化体が生成されます。"},
+            {id:28,title:"Vilsmeier反応",question:"芳香環にDMFとPOCl3を作用させ、ホルミル基（-CHO）を導入する反応は？",options:[{label:"A",text:"Gattermann反応"},{label:"B",text:"Reimer-Tiemann反応"},{label:"C",text:"Vilsmeier反応"},{label:"D",text:"Duffin反応"}],correct:"C",explanation:"Vilsmeier反応は、DMFとPOCl3から生成されるVilsmeier試薬（N=CHOPOCl2）を用いて、芳香環や複素環に直接ホルミル基を導入する反応です。グリーンな合成法として知られています。"},
+            {id:29,title:"Mannich反応",question:"アルデヒド、2級アミン、エノール化可能なカルボニル化合物からβ-アミノカルボニルを得る反応は？",options:[{label:"A",text:"Michael付加"},{label:"B",text:"Mannich反応"},{label:"C",text:"Henry反応"},{label:"D",text:"Storkエナミン合成"}],correct:"B",explanation:"Mannich反応は、アルデヒドと2級アミンからイミニウムイオンを生成し、これがエノール化合物に親核攻撃してβ-アミノカルボニル化合物を生成する重要な反応です。"},
+            {id:30,title:"Favorskii転位",question:"α-ハロケトンに塩基を作用させ、炭素骨格の縮小を伴ってエステルやカルボン酸を得る反応は？",options:[{label:"A",text:"Favorskii転位"},{label:"B",text:"Pinacol転位"},{label:"C",text:"Benzil-Benzilic酸転位"},{label:"D",text:"Baeyer-Villiger酸化"}],correct:"A",explanation:"Favorskii転位は、α-ハロケトンに塩基が作用し、シクロプロパノン中間体を経由して炭素骨格が縮小され、エステルまたはカルボン酸を生成する転位反応です。"},
+            {id:31,title:"Jones酸化",question:"Jones酸化において、酸化剤として用いられる試薬の組み合わせは？",options:[{label:"A",text:"PCC,CH2Cl2"},{label:"B",text:"CrO3,H2SO4"},{label:"C",text:"KMnO4,NaOH"},{label:"D",text:"OsO4,NMO"}],correct:"B",explanation:"Jones酸化は、CrO3（クロム酸）と硫酸（または酢酸）を用いた強力なアルコール酸化法で、第1級アルコールはカルボン酸に、第2級アルコールはケトンに酸化されます。"},
+            {id:32,title:"Swern酸化",question:"Swern酸化において、DMSOと共に活性化剤として用いられる試薬は？",options:[{label:"A",text:"DCC"},{label:"B",text:"(COCl)2（オキサリルクロリド）"},{label:"C",text:"TsCl"},{label:"D",text:"Tf2O"}],correct:"B",explanation:"Swern酸化は、(COCl)2でDMSOを活性化してスルホニウムイオンを生成し、アルコールを酸化します。低温（-78℃）で進行し、選択性が高く、アルデヒドやケトンは過酸化されません。"},
+            {id:33,title:"Birch還元",question:"Birch還元において、芳香環を還元するために用いられる試薬は？",options:[{label:"A",text:"LiAlH4,THF"},{label:"B",text:"NaBH4,MeOH"},{label:"C",text:"Na,液体NH3"},{label:"D",text:"H2,Pd/C"}],correct:"C",explanation:"Birch還元は、ナトリウムと液体アンモニアを用いた選択的な芳香環還元法で、電子供与基がある場合はその根元が還元され、非共役ジエンが得られます。"},
+            {id:34,title:"Wolff-Kishner還元",question:"Wolff-Kishner還元において、カルボニル基を還元するために用いられる試薬は？",options:[{label:"A",text:"Zn(Hg),HCl"},{label:"B",text:"NH2NH2,KOH"},{label:"C",text:"NaBH3CN"},{label:"D",text:"Ph3P=CH2"}],correct:"B",explanation:"Wolff-Kishner還元は、ヒドラジンと塩基（KOHなど）を用いてカルボニル化合物をメチレン基に還元する方法で、ケトン、アルデヒド、カルボン酸誘導体に対応します。"},
+            {id:35,title:"Brownヒドロホウ素化",question:"Brownヒドロホウ素化において、ボラン付加後の酸化工程で用いられる試薬は？",options:[{label:"A",text:"mCPBA"},{label:"B",text:"H2O2,NaOH"},{label:"C",text:"O3"},{label:"D",text:"NaIO4"}],correct:"B",explanation:"Brownヒドロホウ素化は、BH3がアルケンに付加した後、H2O2と塩基（NaOHなど）で酸化処理されてアルコール（アンチマルコフニコフ型）が得られます。"},
+            {id:36,title:"光延反応",question:"光延反応（Mitsunobu Reaction）で用いられる試薬の組み合わせは？",options:[{label:"A",text:"Ph3P,CCl4"},{label:"B",text:"Ph3P,DEAD"},{label:"C",text:"DCC,DMAP"},{label:"D",text:"TiCl4,Et3N"}],correct:"B",explanation:"光延反応は、トリフェニルホスフィン（Ph3P）と二アゾジカルボン酸エステル（DEAD）を用いて、アルコールの立体反転的な置換を実現する重要な反応です。"},
+            {id:37,title:"HVZ反応",question:"HVZ（Hell-Volhard-Zelinsky）反応で、カルボン酸のα位をハロゲン化する試薬は？",options:[{label:"A",text:"X2,NaOH"},{label:"B",text:"X2,P（またはPX3）"},{label:"C",text:"NBS,hν"},{label:"D",text:"SOCl2"}],correct:"B",explanation:"HVZ反応は、カルボン酸にハロゲン（X2）とリン試薬（PやPBr3など）を作用させてα位でハロゲン化する反応で、酸無水物を経由します。"},
+            {id:38,title:"Clemmensen還元",question:"Clemmensen還元において、カルボニル基をメチレン基にするための試薬は？",options:[{label:"A",text:"NH2NH2,KOH"},{label:"B",text:"Zn(Hg),HCl"},{label:"C",text:"LiAlH4,AlCl3"},{label:"D",text:"S(CH2CH2S),RaneyNi"}],correct:"B",explanation:"Clemmensen還元は、Zn(Hg)（亜鉛アマルガム）と塩酸を用いてカルボニル化合物をメチレン基に還元する方法で、Wolff-Kishner還元と並ぶ重要な還元法です。"},
+            {id:39,title:"Barton-McCombie脱酸素化",question:"Barton-McCombie脱酸素化において、ラジカル還元に用いられる試薬は？",options:[{label:"A",text:"NaBH4"},{label:"B",text:"n-Bu3SnH,AIBN"},{label:"C",text:"Li,液体NH3"},{label:"D",text:"SmI2"}],correct:"B",explanation:"Barton-McCombie脱酸素化は、トリブチルスズハイドライド（n-Bu3SnH）とラジカル開始剤（AIBN）を用いて、チオカルボニル化合物から水素を付加させ、アルコール由来のCH化合物を得るラジカル反応です。"},
+            {id:40,title:"Malaprade反応",question:"Malaprade反応において、ビシナルジオールを酸化開裂させる試薬は？",options:[{label:"A",text:"CrO3"},{label:"B",text:"NaIO4"},{label:"C",text:"Pb(OAc)4"},{label:"D",text:"O3"}],correct:"B",explanation:"Malaprade反応は、過ヨウ素酸ナトリウム（NaIO4）がビシナルジオールを酸化開裂する反応で、二つの独立したカルボニル化合物を生成します。"},
+            {id:41,title:"Beckmann転位の転位様式",question:"Beckmann転位において、オキシムからアミドが生成する際の転位様式は？",options:[{label:"A",text:"syn転位"},{label:"B",text:"anti転位"},{label:"C",text:"ラジカル転位"},{label:"D",text:"分子間転位"}],correct:"B",explanation:"Beckmann転位は、anti転位により進行します。オキシムのNと転位する基が反対側（アンチ）に配置し、ニトリルイオンの脱離に伴って基が転位してアミドが生成されます。"},
+            {id:42,title:"Friedel-Craftsアシル化",question:"Friedel-Craftsアシル化反応において、反応を進行させる活性種は？",options:[{label:"A",text:"カルボカチオン"},{label:"B",text:"アシリウムイオン"},{label:"C",text:"ベンザイン"},{label:"D",text:"カルベン"}],correct:"B",explanation:"Friedel-Craftsアシル化では、酸ハライドがルイス酸（AlCl3など）と反応してアシリウムイオン（RCO+）を形成し、これが強力な親電子として芳香環を攻撃します。"},
+            {id:43,title:"Wolff転位",question:"Wolff転位において、α-ジアゾケトンが光または熱で分解して生じる中間体は？",options:[{label:"A",text:"ニトレン"},{label:"B",text:"カルベン（またはケテン）"},{label:"C",text:"ラジカル"},{label:"D",text:"アニオン"}],correct:"B",explanation:"Wolff転位は、α-ジアゾケトン（RCOCH2）が光または熱によってカルベンを生成し、ケテン（R-C≡C=O）へ転位します。ケテンがヌクレオフィルで攻撃され、アミドやエステルが生成されます。"},
+            {id:44,title:"HWE反応",question:"HWE（Horner-Wadsworth-Emmons）反応において生成する、四員環中間体の名称は？",options:[{label:"A",text:"オキサゼチジン"},{label:"B",text:"オキサホスフェタン"},{label:"C",text:"ホスフィラン"},{label:"D",text:"ジオキセタン"}],correct:"B",explanation:"HWE反応は、ホスホノアセタートがカルボニル化合物と反応してオキサホスフェタン（四員環）を経由し、消去されてアルケンが生成されるWittig反応の改良版です。"},
+            {id:45,title:"Favorskii転位の中間体",question:"Favorskii転位において、α-ハロケトンに塩基が作用して生成する三員環中間体は？",options:[{label:"A",text:"オキシラン"},{label:"B",text:"アジリジン"},{label:"C",text:"シクロプロパノン"},{label:"D",text:"チイラン"}],correct:"C",explanation:"Favorskii転位では、α-ハロケトンに塩基が作用し、シクロプロパノン（三員環ケトン）を中間体として形成します。このシクロプロパノンが開環してエステルやカルボン酸が生成されます。"},
+            {id:46,title:"Mannich反応の中間体",question:"Mannich反応の第一段階で、アルデヒドとアミンから生成する活性中間体は？",options:[{label:"A",text:"エナミン"},{label:"B",text:"イミニウムイオン"},{label:"C",text:"オキシム"},{label:"D",text:"ヒドラゾン"}],correct:"B",explanation:"Mannich反応の第一段階では、アルデヒドと2級アミンが酸触媒下でイミニウムイオン（R2N+=CH2）を形成します。このイミニウムイオンが次にエノール化合物を攻撃します。"},
+            {id:47,title:"Wagner-Meerwein転位",question:"Wagner-Meerwein転位の本質的な機構は？",options:[{label:"A",text:"アニオンのσ-シフト"},{label:"B",text:"カチオンのσ-シフト"},{label:"C",text:"ラジカルのσ-シフト"},{label:"D",text:"[3,3]-シグマトロピー転位"}],correct:"B",explanation:"Wagner-Meerwein転位は、カルボカチオン中間体においてシグマ結合（σ-シフト）が転位する反応で、より安定なカルボカチオンを形成します。"},
+            {id:48,title:"Cope脱離の遷移状態",question:"Cope脱離（Ei脱離）における遷移状態の幾何学的な特徴は？",options:[{label:"A",text:"アンチ平面"},{label:"B",text:"シン平面（5員環遷移状態）"},{label:"C",text:"ラジカル解離"},{label:"D",text:"ボート型遷移状態"}],correct:"B",explanation:"Cope脱離は、5員環遷移状態を経由してシン脱離（Ei脱離）が進行します。この5員環遷移状態が反応の特徴的な幾何学的特性です。"},
+            {id:49,title:"1,3-双極子付加環化",question:"1,3-双極子付加環化反応（[3+2]環化）の機構的分類は？",options:[{label:"A",text:"段階的反応"},{label:"B",text:"協奏的反応"},{label:"C",text:"ラジカル連鎖反応"},{label:"D",text:"親核置換反応"}],correct:"B",explanation:"1,3-双極子付加環化反応は、ウッドワード・ホフマン則に従う協奏的反応で、一つの遷移状態を経由して5員環の1,3-双極環化物を生成します。"},
+            {id:50,title:"Petersonオレフィン化",question:"Petersonオレフィン化において、塩基性条件下で進行する脱離様式は？",options:[{label:"A",text:"アンチ脱離"},{label:"B",text:"シン脱離"},{label:"C",text:"E1脱離"},{label:"D",text:"E1cB脱離"}],correct:"B",explanation:"Petersonオレフィン化は、シリルメタノール誘導体から塩基性条件下でシン脱離が起こり、アルケンが生成されます。酸性条件ではアンチ脱離が優先します。"}
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let selectedAnswer = null;
+        let answerHistory = [];
+
+        function updateScoreDisplay() {
+            const percentage = questions.length > 0 ? Math.round((score / questions.length) * 100) : 0;
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('currentPercentage').textContent = percentage + '%';
+            document.getElementById('percentageFill').style.width = percentage + '%';
+            document.getElementById('fillPercentage').textContent = percentage + '%';
+        }
+
+        function displayQuestion() {
+            const question = questions[currentIndex];
+            document.getElementById('questionTitle').textContent = question.title;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentNum').textContent = currentIndex + 1;
+            document.getElementById('totalNum').textContent = questions.length;
+            const progress = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option.label + ': ' + option.text;
+                button.onclick = () => selectAnswer(option.label);
+                optionsContainer.appendChild(button);
+            });
+            answered = false;
+            selectedAnswer = null;
+            document.getElementById('explanationSection').classList.add('hidden');
+            document.getElementById('nextButton').classList.add('hidden');
+        }
+
+        function selectAnswer(label) {
+            if (answered) return;
+            answered = true;
+            selectedAnswer = label;
+            const question = questions[currentIndex];
+            const isCorrect = label === question.correct;
+            if (isCorrect) score++;
+            answerHistory.push({questionId: question.id, title: question.title, isCorrect: isCorrect});
+            const buttons = document.querySelectorAll('.option-button');
+            buttons.forEach((button, index) => {
+                button.disabled = true;
+                const optionLabel = question.options[index].label;
+                if (optionLabel === label) {
+                    if (label === question.correct) {
+                        button.classList.add('selected-correct');
+                        button.textContent += ' ✓';
+                    } else {
+                        button.classList.add('selected-incorrect');
+                        button.textContent += ' ✗';
+                    }
+                } else if (optionLabel === question.correct) {
+                    button.classList.add('correct');
+                    button.textContent += ' ✓';
+                }
+            });
+            document.getElementById('explanationText').textContent = question.explanation;
+            document.getElementById('explanationSection').classList.remove('hidden');
+            updateScoreDisplay();
+            document.getElementById('nextButton').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            const percentage = Math.round((score / questions.length) * 100);
+            const incorrect = questions.length - score;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('totalQuestions').textContent = questions.length;
+            document.getElementById('percentageResult').textContent = percentage;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('correctPercentage').textContent = percentage + '%';
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('incorrectPercentage').textContent = (100 - percentage) + '%';
+            let feedback = '';
+            if (percentage >= 80) feedback = '🌟 素晴らしい！よく理解できていますね。';
+            else if (percentage >= 60) feedback = '👍 良好です。もう一度復習してみましょう。';
+            else feedback = '📖 もう少し勉強が必要です。頑張ってください！';
+            document.getElementById('feedbackText').textContent = feedback;
+            const correctReview = answerHistory.filter(item => item.isCorrect).map(item => `<div class="review-item correct"><span class="review-number">第${item.questionId}問：</span> ${item.title}</div>`).join('');
+            document.getElementById('correctReview').innerHTML = correctReview || '<div style="color: #999;">なし</div>';
+            const incorrectReview = answerHistory.filter(item => !item.isCorrect).map(item => `<div class="review-item incorrect"><span class="review-number">第${item.questionId}問：</span> ${item.title}</div>`).join('');
+            document.getElementById('incorrectReview').innerHTML = incorrectReview || '<div style="color: #999;">なし</div>';
+        }
+
+        function reset() {
+            currentIndex = 0;
+            score = 0;
+            answered = false;
+            selectedAnswer = null;
+            answerHistory = [];
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+            updateScoreDisplay();
+            displayQuestion();
+        }
+
+        document.getElementById('nextButton').addEventListener('click', nextQuestion);
+        document.getElementById('resetButton').addEventListener('click', reset);
+        updateScoreDisplay();
+        displayQuestion();
+    </script>
+</body>
+</html>
